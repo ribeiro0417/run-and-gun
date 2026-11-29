@@ -1,0 +1,104 @@
+h1 {
+  text-align: center;
+  color: var(--vermelho);
+  font-size: 2.4rem;
+  margin-bottom: 18px;
+}
+
+.tela {
+  position: relative;
+  padding: 10px;
+  background: var(--tinta);
+  border-radius: 14px;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: url("imagens/floresta.svg") center bottom / cover;
+  border-radius: 8px;
+}
+
+/* Botões de tela cheia */
+#btnEntrar,
+#btnSair {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+#btnSair {
+  display: none;
+}
+
+.tela:fullscreen #btnEntrar {
+  display: none;
+}
+
+.tela:fullscreen #btnSair {
+  display: block;
+}
+
+/* Jogo ocupando a tela sem distorcer */
+.tela:fullscreen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.tela:fullscreen #gameCanvas {
+  width: min(100vw, calc(100vh * 16 / 9));
+}
+
+.dica {
+  text-align: center;
+  margin: 8px 0 24px;
+}
+
+.bloco {
+  margin-bottom: 24px;
+}
+
+.objetivo {
+  text-align: center;
+}
+
+ol {
+  padding-left: 22px;
+}
+
+.vidas {
+  margin-top: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 2px dashed #cbbd9c;
+}
+
+th {
+  background: var(--verde);
+  color: #fff;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 9px;
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-bottom-width: 4px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 700;
+}

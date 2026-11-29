@@ -1,0 +1,70 @@
+/* Página principal */
+.capa {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  min-height: 340px;
+  padding: 30px 20px 14px;
+  margin-bottom: 28px;
+  background: url("imagens/floresta.svg") center bottom / cover;
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+}
+
+.capa-texto {
+  align-self: center;
+  text-align: center;
+  padding: 20px 28px;
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+}
+
+.capa h1 {
+  color: var(--vermelho);
+  font-size: clamp(2.4rem, 8vw, 4rem);
+}
+
+.capa p {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.capa img {
+  width: 170px;
+}
+
+.bloco {
+  margin-bottom: 24px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.grade h3 {
+  color: var(--vermelho);
+  margin-bottom: 8px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+.objetivo {
+  text-align: center;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}

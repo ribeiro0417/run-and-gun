@@ -1,0 +1,134 @@
+/* Estilos usados nas 3 páginas */
+@import url("https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700&display=swap");
+
+:root {
+  --creme: #f6ecd2;
+  --papel: #fffaec;
+  --tinta: #2e2118;
+  --verde: #4f8a4c;
+  --verde-escuro: #2f5d3a;
+  --vermelho: #c8452f;
+  --amarelo: #efb62f;
+  --azul: #5f9ea8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--creme);
+  color: var(--tinta);
+  font-family: "Nunito", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+  font-family: "Luckiest Guy", "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--verde-escuro);
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+/* Menu */
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--verde-escuro);
+  border-bottom: 4px solid var(--tinta);
+}
+
+.logo {
+  color: var(--amarelo);
+  font-size: 1.7rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu a {
+  padding: 6px 14px;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 3px solid var(--tinta);
+  border-radius: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu a.ativo {
+  background: var(--amarelo);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 16px;
+}
+
+/* Caixas de conteúdo */
+.cartao {
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 rgba(46, 33, 24, 0.25);
+  padding: 22px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--vermelho);
+  color: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 30px;
+  box-shadow: 3px 3px 0 var(--tinta);
+  font-family: "Luckiest Guy", "Arial Black", sans-serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.botao:hover,
+.botao:focus-visible {
+  background: #a93522;
+}
+
+.botao.secundario {
+  background: var(--azul);
+  color: var(--tinta);
+}
+
+.botao.secundario:hover,
+.botao.secundario:focus-visible {
+  background: #82bac2;
+}
+
+footer {
+  padding: 16px;
+  background: var(--tinta);
+  color: var(--creme);
+  text-align: center;
+}

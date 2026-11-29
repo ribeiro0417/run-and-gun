@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolt Buster | Jogar</title>
+  <link rel="stylesheet" href="comum.css">
+  <link rel="stylesheet" href="jogo.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="index.html" class="logo">⚡ Bolt Buster</a>
+    <nav class="menu">
+      <a href="index.html">Sobre o jogo</a>
+      <a href="desenvolvedores.html">Participantes</a>
+      <a href="jogo.html" class="ativo" aria-current="page">Jogar</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Hora de jogar!</h1>
+
+    <div class="tela" id="areaJogo">
+      <!-- COLOQUE AQUI O JOGO: use este canvas (id="gameCanvas") -->
+      <canvas id="gameCanvas" width="960" height="540" tabindex="0">
+        Seu navegador não suporta o elemento canvas.
+      </canvas>
+      <button type="button" id="btnEntrar">Tela cheia</button>
+      <button type="button" id="btnSair">Sair</button>
+    </div>
+    <p class="dica">Clique na tela do jogo antes de começar. É preciso teclado e mouse.</p>
+
+    <section class="cartao bloco objetivo">
+      <h2>Objetivo</h2>
+      <p>Concluir a 1ª fase no <strong>menor tempo possível</strong>, <strong>coletar as estrelas</strong> e <strong>vencer o chefão</strong>.</p>
+    </section>
+
+    <section class="cartao bloco">
+      <h2>Como jogar</h2>
+      <ol>
+        <li>Avance pela floresta e enfrente os inimigos que aparecem no caminho.</li>
+        <li>Mire e atire com o mouse. Pule, abaixe ou use o dash para escapar dos ataques.</li>
+        <li>Colete as estrelas durante a fase.</li>
+        <li>Acerte os inimigos para encher o super e use-o com a barra de espaço.</li>
+        <li>Chegue ao final e derrote o chefão no menor tempo que conseguir.</li>
+      </ol>
+      <p class="vidas"><strong>Vidas: ❤️❤️❤️❤️</strong><br>Jogo para apenas um jogador. Você tem 4 vidas e perde uma cada vez que é atingido.</p>
+    </section>
+
+    <section class="cartao bloco">
+      <h2>Controles</h2>
+      <table>
+        <thead><tr><th>Comando</th><th>Ação</th></tr></thead>
+        <tbody>
+          <tr><td> <kbd>W</kbd> ou <kbd>↑</kbd></td><td>Pular</td></tr>
+          <tr><td> <kbd>S</kbd> ou <kbd>↓</kbd></td><td>Abaixar</td></tr>
+          <tr><td> <kbd>A</kbd> ou <kbd>←</kbd></td><td>Ir para a esquerda</td></tr>
+          <tr><td> <kbd>D</kbd> ou <kbd>→</kbd></td><td>Ir para a direita</td></tr>
+          <tr><td> <kbd>Q</kbd> ou <kbd>Shift</kbd></td><td>Avanço (dash)</td></tr>
+          <tr><td> <kbd>Espaço</kbd></td><td>Super</td></tr>
+          <tr><td> <kbd>Botão esquerdo do mouse</kbd></td><td>Atirar</td></tr>
+          <tr><td> <kbd>Botão direito do mouse</kbd></td><td>Mirar</td></tr>
+          <tr><td> <kbd>Scroll do mouse</kbd> ou <kbd>E</kbd></td><td>Mudar o tiro</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const tela = document.getElementById("gameCanvas");
+
+    tela.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    tela.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+
+    tela.addEventListener("keydown", (e) => {
+      if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+        e.preventDefault();
+      }
+    });
+
+    const areaJogo = document.getElementById("areaJogo");
+
+    document.getElementById("btnEntrar").addEventListener("click", () => {
+      areaJogo.requestFullscreen();
+      tela.focus();
+    });
+
+    document.getElementById("btnSair").addEventListener("click", () => {
+      document.exitFullscreen();
+      tela.focus();
+    });
+    
+  </script>
+
+  <script src="game.js"></script>
+</body>
+</html>
