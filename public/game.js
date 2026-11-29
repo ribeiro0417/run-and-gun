@@ -87,7 +87,7 @@ let gameworld = {
 
 const GRAVIDADE = 0.6;
 const FORCA_PULO = -18;
-let chao = cnv.height * 0.92;
+let chao = cnv.height * 0.84;
 
 
 /* ------------------ PLATAFORMA ------------------*/ 
@@ -118,7 +118,7 @@ class Plataforma {
             this.width = 300;
             this.height = 40;
         }else if(taman === "v"){
-            this.width = 477;
+            this.width = 374;
             this.height = 24;
             this.img = plataforma_img_v;
         }
@@ -148,7 +148,7 @@ class jogador {
         this.height =  height;
         this.alturaNormal = height;
         this.vidas =  4;
-        this.velocidade =  13;
+        this.velocidade =  12;
         this.vivo =  true;
         this.invulneravel =  0; // vai servir pro buff e quando toma dano
         this.acertos =  0; // vai servir na super
@@ -341,8 +341,8 @@ class Tiro {
         //tiro chefão
         if (img === img_osso) {
             this.img = img_osso;
-            this.tamanhox = 50;
-            this.tamanhoy = 50;
+            this.tamanhox = 150;
+            this.tamanhoy = 150;
             this.dano = 1;
         }
     
@@ -480,13 +480,13 @@ class Chefao {
         this.modo = 1;
         this.estado = "dormindo";
         this.img = img_chefao1;
-        this.width = 220;
-        this.height = 200;
+        this.width = 400;
+        this.height = 400;
         this.x = gameworld.width - this.width - 40;
         this.y = chao - this.height;
-        this.vida = 35;
-        this.vidaMax = 35;
-        this.velocidade = 5;
+        this.vida = 45;
+        this.vidaMax = 45;
+        this.velocidade = 3;
         this.recarga = 130;
         this.timer = 0;
         this.area = null;
@@ -601,8 +601,8 @@ class Chefao {
         this.height = 520;
         this.x = arenaX + cnv.width - this.width - 10;
         this.y = chao - this.height;
-        this.vida = 70;
-        this.vidaMax = 70;
+        this.vida = 100;
+        this.vidaMax = 100;
         this.invulneravel = false;
         this.estado = "espera";
         this.timer = 100;
@@ -661,16 +661,100 @@ function tiroAcertou(tiro, alvo) {
 const plataformas = [
     new Plataforma(260, -220 + chao ,'p'),
     new Plataforma(600, 300, 'p'),
-    new Plataforma(974, 477, 'v'),
-    new Plataforma(1600, 400, 'm'),
-    new Plataforma(1600, 477, 'm'),
-    new Plataforma(1900, 477,'g'),
-    new Plataforma(2400, 400,'g'),
-    new Plataforma(2900, 400,'g'),  
-    new Plataforma(3300, 400,'g'),
-    new Plataforma(3600, 400,'g'),
-    new Plataforma(3900, 400,'g'),
+    new Plataforma(761, 469, 'v'),
+    new Plataforma(1400, 350, 'm'),
+    new Plataforma(1950, 430, 'm'),
+    new Plataforma(2400, 420,'g'),
+    new Plataforma(3200, 360,'p'),  
+    new Plataforma(3900, 400,'m'),
+    new Plataforma(2900, 200,'m'),
+    //new Plataforma(3900, 400,'g'),
 ];
+
+/*HUD*/
+const NOMES_TIRO = ["Normal", "Azul - deixa lento", "Verde - dano 1 a 3"];
+const IMAGENS_TIRO = [tiro_img, tiro_azul_img, tiro_verde_img];
+
+let vida_a = new Image();
+vida_a.src = 'assets/vida_a.png'
+
+
+let vida_m = new Image();
+vida_m.src = 'assets/vida_m.png'
+const CORACAO = [
+];
+
+
+function painel(x, y, largura, altura) {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.45)";   // fundo escuro para ler por cima do cenário
+    ctx.beginPath();
+    ctx.roundRect(x, y, largura, altura, 10);
+    ctx.fill();
+}
+
+function desenharHUD() {
+    ctx.save();
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    painel(12, 12, 180, 100);
+
+    // vidas
+    if (jogador_base.vidas === 4) {
+        ctx.drawImage(vida_a,25, 20, 22, 22);
+        ctx.drawImage(vida_a,50, 20, 22, 22);
+        ctx.drawImage(vida_a,75, 20, 22, 22);
+        ctx.drawImage(vida_a,100, 20, 22, 22);
+
+    } else if (jogador_base.vidas === 3) {
+        ctx.drawImage(vida_a,25, 20, 22, 22);
+        ctx.drawImage(vida_a,50, 20, 22, 22);
+        ctx.drawImage(vida_a,75, 20, 22, 22);
+        ctx.drawImage(vida_m,100, 20, 22, 22);
+
+    } else if (jogador_base.vidas === 2) {
+        ctx.drawImage(vida_a,25, 20, 22, 22);
+        ctx.drawImage(vida_a,50, 20, 22, 22);
+        ctx.drawImage(vida_m,75, 20, 22, 22);
+        ctx.drawImage(vida_m,100, 20, 22, 22);
+
+    } else if (jogador_base.vidas === 1) {
+        ctx.drawImage(vida_a,25, 20, 22, 22);
+        ctx.drawImage(vida_m,50, 20, 22, 22);
+        ctx.drawImage(vida_m,75, 20, 22, 22);
+        ctx.drawImage(vida_m,100, 20, 22, 22);
+
+    } else if (jogador_base.vidas === 0) {
+        ctx.drawImage(vida_m,25, 20, 22, 22);
+        ctx.drawImage(vida_m,50, 20, 22, 22);
+        ctx.drawImage(vida_m,75, 20, 22, 22);
+        ctx.drawImage(vida_m,100, 20, 22, 22);
+
+    }
+    if (cor_vez === 0) ctx.drawImage(IMAGENS_TIRO[cor_vez], 20, 60, 34, 16);
+    else ctx.drawImage(IMAGENS_TIRO[cor_vez], 26, 89, 22, 22);
+    ctx.font = "bold 12px Arial";
+    ctx.fillStyle = "white";
+    ctx.fillText(NOMES_TIRO[cor_vez] + "  (E)", 60, 68);
+
+    // Vida chefe no
+    if (chefao.estado !== "dormindo" && chefao.estado !== "morto") {
+        const xBarra = cnv.width / 2 - 160;
+        painel(xBarra - 8, 14, 336, 38);
+
+        ctx.font = "bold 11px Arial";
+        ctx.fillStyle = "white";
+        if (chefao.modo === 1) ctx.fillText("CHEFÃO", cnv.width / 2, 24);
+        else ctx.fillText("CHEFÃO - FÚRIA", cnv.width / 2, 24);
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.2)";
+        ctx.fillRect(xBarra, 34, 320, 10);
+        ctx.fillStyle = "#e53935";
+        ctx.fillRect(xBarra, 34, 320 * (chefao.vida / chefao.vidaMax), 10);
+    }
+
+    ctx.restore();
+}
+
 
 function loop () {
     window.requestAnimationFrame(loop);
@@ -780,12 +864,14 @@ function update() {
     }
 }
 
+
+
 function render() {
     ctx.clearRect(0, 0, cnv.width, cnv.height);
     ctx.save();
     ctx.translate(-cam.x, -cam.y);
 
-    ctx.drawImage(background, 0, 100, gameworld.width, gameworld.height);
+    ctx.drawImage(background, 0, 0, gameworld.width, gameworld.height);
     for (const plataforma of plataformas) plataforma.desenha();
 
     // tirar a imagem do chefão do bg e subir ele sem fundo deppois
@@ -797,12 +883,10 @@ function render() {
     jogador_base.desenha(morte);   // bug que não aparecia o jpgador morto
 
     ctx.restore();
-    if (chefao.estado !== "dormindo" && chefao.estado !== "morto") {
-        ctx.fillStyle = "black";
-        ctx.fillRect(250, 20, 400, 16);
-        ctx.fillStyle = "red";
-        ctx.fillRect(250, 20, 400 * (chefao.vida / chefao.vidaMax), 16);
-    }
+
+    desenharHUD();
+    
+
 }
 
 /* -------------- INÍCIO -------------- */
