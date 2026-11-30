@@ -755,7 +755,40 @@ function desenharHUD() {
     ctx.restore();
 }
 
+/* ===== TELA FINAL (HTML) ===== */
+const telaFinal = document.getElementById("tela-final");
+const tituloFinal = document.getElementById("titulo-final");
 
+function mostrarTelaFinal(tipo) {
+    if (tipo === "vitoria") {
+        tituloFinal.textContent = "VOCÊ VENCEU!";
+        tituloFinal.className = "vitoria";
+    } else {
+        tituloFinal.textContent = "GAME OVER";
+        tituloFinal.className = "derrota";
+    }
+    telaFinal.hidden = false;
+}
+
+function reiniciarJogo() {
+    jogador_base = new jogador(100, chao - 94, 94, 134);
+    tiros = [];
+    tirosChefao = [];
+    inimigos = [];
+    recarga = 0;
+    tempoSpawn = 0;
+    morte = false;
+    inimigo_terrestre_velocidade = 0;
+    chefao = new Chefao();
+    cam.x = 0;
+    estrelasColetadas = 0;
+    tempoInicio = null;
+    tempoFinal = null;
+    telaFinal.hidden = true;
+}
+
+document.getElementById("btn-jogar").addEventListener("click", reiniciarJogo);
+document.getElementById("btn-menu").addEventListener("click", () => location.reload());
 function loop () {
     window.requestAnimationFrame(loop);
     update();
@@ -862,6 +895,10 @@ function update() {
     if (jogador_base.vivo === false){
         morte = true;
     }
+    if (telaFinal.hidden) {
+        if (chefao.estado === "morto") mostrarTelaFinal("vitoria");
+        else if (morte === true) mostrarTelaFinal("derrota");
+    }
 }
 
 
@@ -885,6 +922,7 @@ function render() {
     ctx.restore();
 
     desenharHUD();
+    desenharTelaFinal();
     
 
 }

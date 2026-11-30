@@ -19,14 +19,18 @@
 
   <main>
     <h1>Hora de jogar!</h1>
-
+    
     <div class="tela" id="areaJogo">
-      <!-- COLOQUE AQUI O JOGO: use este canvas (id="gameCanvas") -->
-      <canvas id="gameCanvas" width="960" height="540" tabindex="0">
+      <canvas id="gameCanvas" width="1600" height="800" tabindex="0">
         Seu navegador não suporta o elemento canvas.
       </canvas>
       <button type="button" id="btnEntrar">Tela cheia</button>
       <button type="button" id="btnSair">Sair</button>
+      <div id="tela-final" hidden>
+        <h2 id="titulo-final">VOCÊ VENCEU!</h2>
+        <button id="btn-jogar">Jogar novamente</button>
+        <button id="btn-menu">Menu inicial</button>
+      </div>
     </div>
     <p class="dica">Clique na tela do jogo antes de começar. É preciso teclado e mouse.</p>
 

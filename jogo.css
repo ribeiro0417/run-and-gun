@@ -102,3 +102,46 @@ kbd {
   font-family: inherit;
   font-weight: 700;
 }
+
+#tela-final {
+    position: absolute;
+    inset: 0; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+}
+
+#tela-final[hidden] {
+    display: none;
+}
+
+#titulo-final {
+    font-size: 40px;
+    margin: 0;
+}
+.vitoria { 
+  color: #ffd54f; 
+}
+.derrota { 
+  color: #e53935; 
+}
+
+#tela-final button {
+    font-size: 14px;
+    width: 320px;
+    padding: 18px;
+    background: #2a2a3d;
+    color:white;
+    border: 4px solid #ffd54f;
+    border-radius: 12px;
+}
+#tela-final button:hover {
+    background: #ffd54f;
+    color: #1a1a2e;
+    transform: scale(1.06);
+}
