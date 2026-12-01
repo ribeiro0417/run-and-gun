@@ -1,3 +1,4 @@
+/* Decidi explicar o cógo pelos comentários */ 
 let cnv = document.querySelector("canvas");
 let ctx = cnv.getContext('2d');
 ctx.imageSmoothingEnabled = false;
@@ -6,14 +7,13 @@ ctx.imageSmoothingEnabled = false;
 let background = new Image();
 background.src = "assets/bg.png";
 
-
+/* Pelo videos que assisti o modo mai fácil de trazer estilo pro jogo é 
+usando imagem, mas algumas ficaram fora de proporção e falto animação */ 
 /* JOGADOR IMG */ 
-
 let jogador_img = new Image();
 jogador_img.src = "assets/javascripto.png";
 
 /*  JOGADOR ABAIXADO  */ 
-
 let jogador_abaixado_img = new Image();
 jogador_abaixado_img.src = "assets/javascripto_baixo.png";
 
@@ -21,21 +21,17 @@ let jogador_abaixado_atirando_img = new Image();
 jogador_abaixado_atirando_img.src = "assets/javascripto_baixo_atr.png";
 
 /* JOGADOR PULANDO */ 
-
 let jogador_pulando_img = new Image();
 jogador_pulando_img.src = "assets/jogador_pulando_img.png";
 
 /* JOGADOR ANDANDO FRENTE */ 
-
 let jogador_andando_frente_img = new Image();
 jogador_andando_frente_img.src = "assets/andar_frente.png";
 
 let jogador_andando_frente_atirando_img = new Image();
 jogador_andando_frente_atirando_img.src = "assets/andar_frente_atr.png";
 
-
 /* JOGADOR ANDANDO TRAS */ 
-
 let jogador_andando_tras_atirando_img = new Image();
 jogador_andando_tras_atirando_img.src = "assets/andar_tras_atr.png";
 
@@ -43,20 +39,17 @@ let jogador_andando_tras_img = new Image();
 jogador_andando_tras_img.src = "assets/andar_tras.png";
 
 /* JOGADOR MORTO */ 
-
 let jogador_morto_img = new Image();
 jogador_morto_img.src = "assets/jogador_morto_img.png";
 
-
 /* JOGADOR ATIRANDO */ 
-
 let jogador_atirando_frente_img = new Image();
 jogador_atirando_frente_img.src = "assets/jogador_atirando_frente_img.png";
 
 let jogador_atirando_tras_img = new Image();
 jogador_atirando_tras_img.src = "assets/jogador_atirando_tras_img.png";
 
-/* ------------------ TIROS ------------------*/ 
+/* TIROS */ 
 
 let tiro_img = new Image();
 tiro_img.src = 'assets/bala.png'
@@ -68,14 +61,12 @@ let tiro_azul_img = new Image();
 tiro_azul_img.src = 'assets/bala_azul.png'
 
 let inimigo_terrestre_velocidade = 0
-/* ------------------ INIMIGO ------------------*/ 
-
-
+/*  INIMIGO */ 
 let inimigo_ter_img = new Image();
 inimigo_ter_img.src = 'assets/inimigo_terrestre.png'
 
 
-/* MUNDO*/
+/* MUNDO - renderiza a imagem do fundo de acordo com o canvas*/
 let gameworld = {
     tipo: 'mundo',
     img: background,
@@ -84,13 +75,15 @@ let gameworld = {
     width: cnv.width,
     height: cnv.height
 };
+/* MUNDO - renderiza a imagem do fundo de acordo com o canvas*/
+const GRAVIDADE = 0.6; 
+const FORCA_PULO = -18; // valor do pulo é invertido por conta que o y no canvas cresce pra baixo
+let chao = cnv.height * 0.84; // definindo o chão
 
-const GRAVIDADE = 0.6;
-const FORCA_PULO = -18;
-let chao = cnv.height * 0.84;
 
-
-/* ------------------ PLATAFORMA ------------------*/ 
+/*  PLATAFORMA
+o img v, é uma imagem vazia, ma percebi que era ó deixa o filltyle com rgb com transparencia total
+ */ 
 
 const plataforma_img_p = new Image();
 plataforma_img_p.src = "assets/p_plataforma.png";
@@ -102,6 +95,8 @@ const plataforma_img_g = new Image();
 plataforma_img_g.src = "assets/g_plataforma.png";
 const plataforma_img_v = new Image();
 plataforma_img_v.src = "assets/v_plataforma.png";
+
+// Plataforma como classe
 
 class Plataforma {
     constructor(x, y, taman) {
@@ -129,7 +124,7 @@ class Plataforma {
 
     desenha() {
         ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
-        /*
+        /* Com esse fill dá para ver a hit box da plataforma de verdade e não dá imagem!
         ctx.fillStyle = "red";
         ctx.fillRect(this.x, this.y,this.width, this.height);*/
 
@@ -146,15 +141,15 @@ class jogador {
         this.y =  y;
         this.width =  width;
         this.height =  height;
-        this.alturaNormal = height;
-        this.vidas =  4;
-        this.velocidade =  12;
-        this.vivo =  true;
+        this.alturaNormal = height; //porque ele se abaixa
+        this.vidas =  4; // equlibrado
+        this.velocidade =  12; // equlibrado
+        this.vivo =  true; // condição da maior parte das funções no update
         this.invulneravel =  0; // vai servir pro buff e quando toma dano
         this.acertos =  0; // vai servir na super
-        this.velY = 0;
-        this.noChao = false;
-        this.abaixado = false;
+        this.velY = 0; // serve pra mecanica da gravidade, pulo e pouso na plataforma
+        this.noChao = false; // checa pra poder pular
+        this.abaixado = false; // é importante na luta do boss
         this.puloAnterior = false;
         this.movimento = false;
     }
@@ -432,7 +427,7 @@ class InimigoTerrestre {
 
 
     mover(alvo) {
-        // gravidade do boneco, não vai subir plataforma -tirar aquele chão elevado do bg
+        // gravidade do boneco, não vai subir plataforma - tirar aquele chão elevado do bg
         this.vy += GRAVIDADE;
         this.y += this.vy;
         if (this.y + this.height >= chao) {

@@ -38,7 +38,7 @@ Três tipos de tiro:
     - 3º Pulso | 3 de dano | Atordoamento
 
 
-### Buffs
+### Buffs - Quando estiver bem avançado e se der tempo
 - Aumento de 25% no dano de qualquer tiro
 - Blindagem que impede a perda de uma vida quando o jogador é atingido
 - Aumento de 25% na velocidade de movimento
